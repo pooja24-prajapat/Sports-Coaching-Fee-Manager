@@ -1,99 +1,149 @@
 # Sports Coaching Session Fee Manager
 
-## Project Overview
-Sports Coaching Session Fee Manager is a C++ console-based application that calculates coaching fees for three types of sports sessions:
+## 1. About the Project
 
-- Group Session
-- Private Session
-- Camp Session
+The **Sports Coaching Session Fee Manager** is a C++ console-based application designed to calculate and manage fees for different types of sports coaching sessions.
 
-It displays the fee for each entered session and generates a summary of the total amount collected by session type.
+The application supports three types of sessions: Group Session, Private Session, and Camp Session. Users can enter the session type, duration, and number of participants (where required). Based on these details, the program automatically calculates the fees using predefined rates.
 
-## Features
-- Calculates fees based on session duration and participants.
-- Uses inheritance to create different session types.
-- Overrides the `fee()` function in each derived class.
-- Stores the registration fee in a `const` data member.
-- Processes session objects through an array of base-class pointers.
-- Displays individual fees, type-wise totals, and the grand total.
+It also generates a fee summary that displays the individual session fees, category-wise totals, and the final grand total.
 
-## Fee Calculation Rules
-The project uses these example rates:
+## 2. Why This Project?
 
-| Session Type | Fee Formula |
+Managing fees for different sports coaching sessions manually can be time-consuming and may lead to calculation errors.
+
+This project was developed to make the fee calculation process simple, accurate, and systematic.
+
+The main purposes are:
+- To automate the calculation of coaching session fees.
+- To handle different types of sports coaching sessions in one program.
+- To reduce manual calculations and human errors.
+- To maintain a clear record of calculated fees during program execution.
+- To display individual session charges and the total amount collected.
+
+## 3. Features
+
+1. **Multiple Session Types:** Supports Group, Private, and Camp Sessions, each having a different fee calculation method.
+
+2. **Automatic Fee Calculation:** Calculates the fee according to session duration, participant count (where applicable), and predefined rates.
+
+3. **Fixed Registration Fee:** Adds a registration fee of ₹100 to every session automatically.
+
+4. **Multiple Session Management:** Allows users to enter and calculate fees for up to 10 sessions in a single execution.
+
+5. **Input Validation:** Checks that the number of sessions, duration, and participant count are valid before processing.
+
+6. **Detailed Fee Report:** Displays the fee of each session separately in a formatted table.
+
+7. **Category-wise Summary:** Calculates separate totals for Group, Private, and Camp Sessions.
+
+8. **Grand Total Calculation:** Displays the combined amount of all session fees.
+
+## 4. Technologies Used
+
+| Technology | Purpose |
 |---|---|
-| Group Session | Duration × ₹200 × Participants + Registration Fee |
-| Private Session | Duration × ₹500 + Registration Fee |
-| Camp Session | Duration × ₹300 × Participants + Registration Fee |
+| C++ | Main programming language used to develop the application. |
+| GCC / MinGW | Compiler used to compile the C++ program. |
+| Visual Studio Code | Code editor used to write and execute the program. |
 
-- Duration is entered in hours.
-- Registration fee is ₹100 per session.
-- These rates can be changed in `main.cpp`.
+**C++ Standard Libraries:**
 
-## OOP Concepts Used
-1. **Class and Object:** `Session`, `GroupSession`, `PrivateSession`, and `CampSession`.
-2. **Inheritance:** The three session classes inherit from `Session`.
-3. **Function Overriding:** Each derived class provides its own `fee()` implementation.
-4. **Runtime Polymorphism:** A base-class pointer calls the overridden function.
-5. **Constant Data Member:** `registrationFee` is declared using `const`.
-6. **Array of Base-Class Pointers:** Stores different derived session objects together.
+- `iostream` – Used for taking input through `cin` and displaying output through `cout`.
+- `iomanip` – Used to format the fee report using `setw`, `fixed`, and `setprecision`.
+- `string` – Used to handle session type names.
 
-## Project Structure
+## 5. Concepts Used
+
+The project applies important Object-Oriented Programming (OOP) concepts in C++.
+
+- **Classes and Objects:** The `Session`, `GroupSession`, `PrivateSession`, and `CampSession` classes represent different types of coaching sessions.
+
+- **Inheritance:** The three session classes inherit common properties and functions from the base class `Session`. This avoids repeating common code.
+
+- **Abstraction:** The `Session` class contains pure virtual functions `fee()` and `sessionType()`. These define what each session class must implement without specifying its calculation details in the base class.
+
+- **Runtime Polymorphism:** Virtual functions allow the program to call the correct fee calculation method according to the actual session object at runtime.
+
+- **Encapsulation:** The session details `duration` and `participants` are declared as protected members, allowing derived classes to access them.
+
+- **Constructors:** Constructors initialize the session duration, participant count, and registration fee when an object is created.
+
+- **Dynamic Memory Allocation:** The `new` operator creates session objects dynamically, while `delete` releases the allocated memory after processing.
+
+- **Arrays and Loops:** An array of `Session` pointers stores multiple session objects, and loops process their fee calculations.
+
+- **Conditional Statements:** `if-else` statements are used to select the session type and validate user input.
+
+## 6. Project Structure
+
 ```text
-Sports_Coaching_Fee_Manager/
+Sports-Coaching-Session-Fee-Manager/
+│
 ├── main.cpp
+│
 └── README.md
 ```
 
-## Requirements
-- C++ compiler (such as GCC/MinGW)
-- Visual Studio Code (optional)
-- C/C++ extension for VS Code (optional)
+**File Description:**
 
-## How to Run
+- **main.cpp:** The main source code file. It contains the base and derived classes, fee calculation formulas, user input handling, validation, and final fee summary.
+- **README.md:** Provides an overview of the project, its features, technologies, OOP concepts, project structure, and instructions to run it.
 
-### Using VS Code Terminal
-1. Open the project folder in VS Code.
-2. Open Terminal → New Terminal.
-3. Compile the program:
+## 7. How to Run the Project
 
-   ```bash
-   g++ main.cpp -o main
-   ```
+Follow these steps to compile and execute the application:
 
-4. Run it on Windows:
+**Step 1: Install a C++ Compiler**
 
-   ```bash
-   .\main.exe
-   ```
+Install GCC or MinGW and make sure it is accessible from the terminal.
 
-   On Linux/macOS:
+**Step 2: Open the Project**
 
-   ```bash
-   ./main
-   ```
+Open the project folder in Visual Studio Code.
 
-## How to Use
-1. Enter the number of sessions (maximum 10).
-2. Select the session type:
-   - `1` for Group Session
-   - `2` for Private Session
-   - `3` for Camp Session
-3. Enter the duration in hours.
-4. For Group and Camp sessions, enter the number of participants.
-5. The program displays each session fee and the final fee summary.
+**Step 3: Open the Terminal**
 
-## Example
-For a Group Session of 2 hours with 3 participants:
+Open the VS Code terminal using:
 
-`2 × 200 × 3 + 100 = ₹1,300`
+`Ctrl + ``
 
-For a Private Session of 2 hours:
+**Step 4: Compile the Program**
 
-`2 × 500 + 100 = ₹1,100`
+Run the following command:
 
-## Author
-Pooja Prajapat
+```bash
+g++ main.cpp -o main
+```
 
-## License
-This project is created for educational and academic purposes.
+**Step 5: Execute the Program**
+
+On Windows:
+
+```bash
+.\main.exe
+```
+
+On Linux/macOS:
+
+```bash
+./main
+```
+
+**Step 6: Enter the Required Details**
+
+- Enter the number of sessions (between 1 and 10).
+- Select the session type.
+- Enter the duration in hours.
+- Enter the number of participants for Group and Camp Sessions.
+
+The program will calculate the fees automatically and display the individual session details, category-wise totals, and grand total.
+
+---
+
+**Project Information**
+
+- **Project Name:** Sports Coaching Session Fee Manager
+- **Programming Language:** C++
+- **Project Type:** Console-Based Application
+- **Domain:** Sports Coaching Management
